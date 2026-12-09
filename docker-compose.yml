@@ -1,0 +1,15 @@
+services:
+  nlp:
+    build: ./nlp-service
+  backend:
+    build: ./backend
+    environment:
+      NLP_URL: http://nlp:8000
+    depends_on: [nlp]
+  frontend:
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://backend:4000
+    ports:
+      - "5173:5173"
+    depends_on: [backend]

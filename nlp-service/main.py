@@ -18,7 +18,7 @@ class ParseRequest(BaseModel):
 
 def parse_command(text: str, ids: list[int], kinds: dict[int, str]) -> dict:
     t = text.lower()
-    if "all" in t:
+    if re.search(r"\ball\b", t):
         want = [i for i in ids if ("drone" not in t and "ground" not in t)
                 or ("drone" in t and kinds[i] == "drone")
                 or ("ground" in t and kinds[i] == "ground")]
